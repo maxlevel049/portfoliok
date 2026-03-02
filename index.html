@@ -1,0 +1,189 @@
+import { motion } from 'framer-motion';
+import { Layers, Palette, Volume2, Clapperboard, Sparkles, MonitorPlay } from 'lucide-react';
+
+const skillCategories = [
+  {
+    icon: Clapperboard,
+    title: 'Video Editing',
+    description: 'Precision cutting, pacing, and storytelling through expert timeline management.',
+    skills: [
+      { name: 'Premiere Pro', level: 95 },
+      { name: 'DaVinci Resolve', level: 88 },
+      { name: 'Final Cut Pro', level: 82 },
+    ],
+    color: '#e50914',
+  },
+  {
+    icon: Sparkles,
+    title: 'Motion Design',
+    description: 'Dynamic animations and visual effects that bring ideas to life.',
+    skills: [
+      { name: 'After Effects', level: 92 },
+      { name: 'Cinema 4D', level: 78 },
+      { name: 'Blender', level: 75 },
+    ],
+    color: '#8b5cf6',
+  },
+  {
+    icon: Palette,
+    title: 'Color Grading',
+    description: 'Cinematic color treatments that set the mood and enhance visual storytelling.',
+    skills: [
+      { name: 'DaVinci Color', level: 90 },
+      { name: 'Lumetri Color', level: 88 },
+      { name: 'FilmConvert', level: 85 },
+    ],
+    color: '#f59e0b',
+  },
+  {
+    icon: Volume2,
+    title: 'Sound Design',
+    description: 'Immersive audio mixing and sound design for impactful viewer experiences.',
+    skills: [
+      { name: 'Audio Mixing', level: 82 },
+      { name: 'SFX Design', level: 78 },
+      { name: 'Music Editing', level: 85 },
+    ],
+    color: '#10b981',
+  },
+  {
+    icon: Layers,
+    title: 'Compositing',
+    description: 'Seamless multi-layer compositions and advanced VFX integration.',
+    skills: [
+      { name: 'Green Screen', level: 90 },
+      { name: 'Rotoscoping', level: 82 },
+      { name: 'Tracking', level: 86 },
+    ],
+    color: '#3b82f6',
+  },
+  {
+    icon: MonitorPlay,
+    title: 'Content Strategy',
+    description: 'Understanding platform algorithms and creating content that performs.',
+    skills: [
+      { name: 'YouTube SEO', level: 88 },
+      { name: 'Thumbnails', level: 92 },
+      { name: 'Engagement', level: 85 },
+    ],
+    color: '#ec4899',
+  },
+];
+
+export default function Skills() {
+  return (
+    <section id="skills" className="relative py-32 overflow-hidden">
+      <div className="absolute inset-0 bg-editor-surface/30" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-netflix-red/3 rounded-full blur-[150px]" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.7 }}
+          className="mb-16"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-8 h-[2px] bg-netflix-red" />
+            <span className="text-xs font-mono text-netflix-red tracking-[0.3em] uppercase">Expertise</span>
+          </div>
+          <h2 className="text-4xl md:text-6xl font-black tracking-tight">
+            <span className="text-gradient-white">Technical</span>{' '}
+            <span className="text-gradient-red">Skills</span>
+          </h2>
+          <p className="text-text-secondary mt-4 max-w-xl text-lg">
+            Mastering the tools and techniques that turn creative visions into reality.
+          </p>
+        </motion.div>
+
+        {/* Skills Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {skillCategories.map((category, i) => (
+            <motion.div
+              key={category.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="glass-panel rounded-2xl p-6 group hover:border-editor-hover transition-all duration-500"
+            >
+              {/* Header */}
+              <div className="flex items-center gap-3 mb-4">
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 duration-300"
+                  style={{ backgroundColor: `${category.color}15`, border: `1px solid ${category.color}30` }}
+                >
+                  <category.icon size={20} style={{ color: category.color }} />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white">{category.title}</h3>
+                </div>
+              </div>
+
+              <p className="text-sm text-text-secondary leading-relaxed mb-5">
+                {category.description}
+              </p>
+
+              {/* Skill Bars */}
+              <div className="space-y-3">
+                {category.skills.map((skill, j) => (
+                  <div key={skill.name}>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-xs font-mono text-text-secondary">{skill.name}</span>
+                      <span className="text-xs font-mono" style={{ color: category.color }}>{skill.level}%</span>
+                    </div>
+                    <div className="h-1.5 bg-editor-bg rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${skill.level}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, delay: 0.3 + j * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                        className="h-full rounded-full"
+                        style={{ backgroundColor: category.color }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Workflow Timeline */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7 }}
+          className="mt-20"
+        >
+          <h3 className="text-2xl font-bold text-center mb-10 text-gradient-white">My Workflow</h3>
+          <div className="relative">
+            {/* Connection Line */}
+            <div className="absolute top-8 left-0 right-0 h-[2px] bg-editor-border hidden md:block" />
+            
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+              {['Brief', 'Storyboard', 'Edit', 'Polish', 'Deliver'].map((step, i) => (
+                <motion.div
+                  key={step}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.15 }}
+                  className="text-center relative"
+                >
+                  <div className="w-16 h-16 rounded-full bg-editor-surface border-2 border-editor-border flex items-center justify-center mx-auto mb-3 relative z-10 group-hover:border-netflix-red transition-colors">
+                    <span className="text-xl font-black text-netflix-red">0{i + 1}</span>
+                  </div>
+                  <span className="text-sm font-semibold text-white">{step}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

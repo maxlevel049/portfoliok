@@ -1,0 +1,222 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Send, Mail, MapPin, MessageCircle, Instagram, Youtube, Linkedin, ArrowUpRight } from 'lucide-react';
+
+const socials = [
+  { icon: Instagram, label: 'Instagram', handle: '@felipeeditor', href: '#' },
+  { icon: Youtube, label: 'YouTube', handle: 'Felipe Editor', href: '#' },
+  { icon: Linkedin, label: 'LinkedIn', handle: '/in/felipeeditor', href: '#' },
+];
+
+export default function Contact() {
+  const [formData, setFormData] = useState({ name: '', email: '', project: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 3000);
+  };
+
+  return (
+    <section id="contact" className="relative py-32 overflow-hidden">
+      <div className="absolute inset-0 bg-grid opacity-10" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-netflix-red/5 rounded-full blur-[150px]" />
+      <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-accent-purple/5 rounded-full blur-[120px]" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.7 }}
+          className="mb-16"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-8 h-[2px] bg-netflix-red" />
+            <span className="text-xs font-mono text-netflix-red tracking-[0.3em] uppercase">Get in Touch</span>
+          </div>
+          <h2 className="text-4xl md:text-6xl font-black tracking-tight">
+            <span className="text-gradient-white">Let's Create</span>{' '}
+            <span className="text-gradient-red">Together</span>
+          </h2>
+          <p className="text-text-secondary mt-4 max-w-xl text-lg">
+            Have a project in mind? I'd love to hear about it. Let's discuss how I can help bring your vision to life.
+          </p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-5 gap-10">
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-3"
+          >
+            <form onSubmit={handleSubmit} className="glass-panel rounded-2xl p-8">
+              {/* Form Title Bar */}
+              <div className="flex items-center gap-2 mb-6 pb-4 border-b border-editor-border">
+                <div className="w-3 h-3 rounded-full bg-netflix-red" />
+                <div className="w-3 h-3 rounded-full bg-accent-orange" />
+                <div className="w-3 h-3 rounded-full bg-accent-green" />
+                <span className="text-xs font-mono text-text-muted ml-3">new_project_brief.doc</span>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-5 mb-5">
+                <div>
+                  <label className="text-xs font-mono text-text-muted mb-2 block uppercase tracking-wider">Your Name</label>
+                  <input
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="John Doe"
+                    className="w-full bg-editor-bg border border-editor-border rounded-lg px-4 py-3 text-sm text-white placeholder-text-muted focus:outline-none focus:border-netflix-red/50 transition-colors font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-mono text-text-muted mb-2 block uppercase tracking-wider">Email</label>
+                  <input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="john@example.com"
+                    className="w-full bg-editor-bg border border-editor-border rounded-lg px-4 py-3 text-sm text-white placeholder-text-muted focus:outline-none focus:border-netflix-red/50 transition-colors font-mono"
+                  />
+                </div>
+              </div>
+
+              <div className="mb-5">
+                <label className="text-xs font-mono text-text-muted mb-2 block uppercase tracking-wider">Project Type</label>
+                <select
+                  value={formData.project}
+                  onChange={(e) => setFormData({ ...formData, project: e.target.value })}
+                  className="w-full bg-editor-bg border border-editor-border rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-netflix-red/50 transition-colors font-mono appearance-none cursor-pointer"
+                >
+                  <option value="" className="text-text-muted">Select project type...</option>
+                  <option value="commercial">Commercial / Ad</option>
+                  <option value="music">Music Video</option>
+                  <option value="youtube">YouTube Content</option>
+                  <option value="social">Social Media</option>
+                  <option value="documentary">Documentary</option>
+                  <option value="motion">Motion Graphics</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div className="mb-6">
+                <label className="text-xs font-mono text-text-muted mb-2 block uppercase tracking-wider">Project Details</label>
+                <textarea
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Tell me about your project, timeline, and budget..."
+                  rows={5}
+                  className="w-full bg-editor-bg border border-editor-border rounded-lg px-4 py-3 text-sm text-white placeholder-text-muted focus:outline-none focus:border-netflix-red/50 transition-colors font-mono resize-none"
+                />
+              </div>
+
+              <motion.button
+                type="submit"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className={`w-full flex items-center justify-center gap-2 py-3.5 rounded-lg font-semibold text-sm transition-all cursor-pointer ${
+                  submitted
+                    ? 'bg-accent-green text-white'
+                    : 'bg-netflix-red hover:bg-netflix-red-dark text-white hover:shadow-lg hover:shadow-netflix-red/25'
+                }`}
+              >
+                {submitted ? (
+                  <>✓ Message Sent!</>
+                ) : (
+                  <>
+                    <Send size={16} />
+                    Send Message
+                  </>
+                )}
+              </motion.button>
+            </form>
+          </motion.div>
+
+          {/* Contact Info */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="lg:col-span-2 space-y-6"
+          >
+            {/* Info Cards */}
+            <div className="glass-panel rounded-2xl p-6">
+              <h3 className="font-bold text-white mb-4">Contact Info</h3>
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-netflix-red/10 border border-netflix-red/20 flex items-center justify-center">
+                    <Mail size={16} className="text-netflix-red" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-mono text-text-muted">Email</p>
+                    <p className="text-sm text-white">contact@felipeeditor.com</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-accent-green/10 border border-accent-green/20 flex items-center justify-center">
+                    <MessageCircle size={16} className="text-accent-green" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-mono text-text-muted">WhatsApp</p>
+                    <p className="text-sm text-white">+1 (555) 123-4567</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-accent-blue/10 border border-accent-blue/20 flex items-center justify-center">
+                    <MapPin size={16} className="text-accent-blue" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-mono text-text-muted">Location</p>
+                    <p className="text-sm text-white">Available Worldwide</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Links */}
+            <div className="glass-panel rounded-2xl p-6">
+              <h3 className="font-bold text-white mb-4">Follow My Work</h3>
+              <div className="space-y-3">
+                {socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    className="flex items-center justify-between p-3 rounded-xl bg-editor-bg/50 border border-editor-border hover:border-netflix-red/30 transition-all group"
+                  >
+                    <div className="flex items-center gap-3">
+                      <social.icon size={18} className="text-text-secondary group-hover:text-netflix-red transition-colors" />
+                      <div>
+                        <p className="text-sm font-medium text-white">{social.label}</p>
+                        <p className="text-xs font-mono text-text-muted">{social.handle}</p>
+                      </div>
+                    </div>
+                    <ArrowUpRight size={14} className="text-text-muted group-hover:text-netflix-red transition-colors" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Response Time */}
+            <div className="glass-panel rounded-2xl p-6 border-netflix-red/20">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-2 h-2 rounded-full bg-accent-green animate-pulse" />
+                <span className="text-sm font-semibold text-white">Quick Response</span>
+              </div>
+              <p className="text-sm text-text-secondary">
+                I typically respond within <span className="text-netflix-red font-semibold">2 hours</span> during business hours. 
+                Let's get your project started!
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
